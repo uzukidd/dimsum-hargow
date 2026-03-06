@@ -92,12 +92,16 @@ def main():
     p = argparse.ArgumentParser(description="Events JSON: list or add events.")
     p.add_argument("--file", "-f", dest="json_file", default="events.json", help="Path to JSON file")
     p.add_argument("--encoding", "-e", default=locale.getpreferredencoding(), help="File encoding (default: system default, e.g. cp936 on Chinese Windows)")
-    p.add_argument("--from", dest="from_", metavar="FROM", help="Query range start (for list)")
-    p.add_argument("--to", dest="to_", metavar="TO", help="Query range end (for list)")
+    p.add_argument("--from", dest="from_", metavar="FROM", help="Query range start")
+    p.add_argument("--to", dest="to_", metavar="TO", help="Query range end")
+    p.add_argument("--today", action="store_true", help="Query events for today (ignored if --from/--to given)")
     p.set_defaults(cmd="query")
     sub = p.add_subparsers(dest="cmd", help="query (default), add, or remove")
 
-    sub.add_parser("query", help="Query events, optionally filter by time range")
+    query_p = sub.add_parser("query", help="Query events, optionally filter by time range")
+    query_p.add_argument("--from", dest="from_", metavar="FROM", help="Query range start")
+    query_p.add_argument("--to", dest="to_", metavar="TO", help="Query range end")
+    query_p.add_argument("--today", action="store_true", help="Query events for today (ignored if --from/--to given)")
 
     add_p = sub.add_parser("add", help="Add a new event")
     add_p.add_argument("--name", required=True, help="Event name")
@@ -112,6 +116,11 @@ def main():
     args = p.parse_args()
     if args.cmd is None:
         args.cmd = "query"
+
+    if args.cmd == "query" and getattr(args, "today", False) and args.from_ is None and args.to_ is None:
+        today = datetime.now().strftime("%Y-%m-%d")
+        args.from_ = f"{today} 00:00:00"
+        args.to_ = f"{today} 23:59:59"
 
     enc = args.encoding
     if os.path.isfile(args.json_file):

@@ -17,7 +17,7 @@ description: Manage events in the project's JSON store (query, add, remove, filt
 
 | Command | Usage |
 |--------|--------|
-| **query** (default) | `python parse_events.py` or `python parse_events.py query`. Optional `--from` and `--to` to filter by time range (events overlapping the range are included). |
+| **query** (default) | `python parse_events.py` or `python parse_events.py query`. Optional `--from` and `--to` to filter by time range; or use `--today` to query events for today (today 00:00:00–23:59:59). `--today` is ignored if `--from`/`--to` are given. |
 | **add** | `python parse_events.py add --name "..." --from "..." --to "..."` with optional `--desc`, `--uuid`. |
 | **remove** | `python parse_events.py remove --uuid "..."` |
 
