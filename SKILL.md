@@ -12,7 +12,8 @@ description: Manage events in the project's JSON store (query, add, remove, filt
 
 ## CLI: parse_events.py
 
-Use `--file` / `-f` to set JSON path (default: `events.json`).
+- `--file` / `-f`: JSON path (default: `events.json`). If the file does not exist, it is created with `{"timezone": "Asia/Shanghai", "events": []}`.
+- `--encoding` / `-e`: File encoding for read/write (default: system default, e.g. `cp936` on Chinese Windows). Use `utf-8` for UTF-8; use `ascii` to escape non-ASCII in JSON.
 
 | Command | Usage |
 |--------|--------|

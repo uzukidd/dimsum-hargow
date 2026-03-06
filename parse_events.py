@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import locale
 import os
 import uuid
 from datetime import datetime
@@ -67,8 +68,9 @@ def cmd_add(data, args):
     events = data.get("events", [])
     events.append(event)
     data["events"] = events
-    with open(args.json_file, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    enc = args.encoding
+    with open(args.json_file, "w", encoding=enc) as f:
+        json.dump(data, f, ensure_ascii=(enc.lower() == "ascii"), indent=2)
     print(f"Added event: {args.name} (uuid: {event_id})")
 
 
@@ -80,14 +82,16 @@ def cmd_remove(data, args):
         print(f"Event not found: {args.uuid}")
         return
     data["events"] = events
-    with open(args.json_file, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    enc = args.encoding
+    with open(args.json_file, "w", encoding=enc) as f:
+        json.dump(data, f, ensure_ascii=(enc.lower() == "ascii"), indent=2)
     print(f"Removed event: {args.uuid}")
 
 
 def main():
     p = argparse.ArgumentParser(description="Events JSON: list or add events.")
     p.add_argument("--file", "-f", dest="json_file", default="events.json", help="Path to JSON file")
+    p.add_argument("--encoding", "-e", default=locale.getpreferredencoding(), help="File encoding (default: system default, e.g. cp936 on Chinese Windows)")
     p.add_argument("--from", dest="from_", metavar="FROM", help="Query range start (for list)")
     p.add_argument("--to", dest="to_", metavar="TO", help="Query range end (for list)")
     p.set_defaults(cmd="query")
@@ -109,13 +113,14 @@ def main():
     if args.cmd is None:
         args.cmd = "query"
 
+    enc = args.encoding
     if os.path.isfile(args.json_file):
-        with open(args.json_file, encoding="utf-8") as f:
+        with open(args.json_file, encoding=enc) as f:
             data = json.load(f)
     else:
         data = dict(DEFAULT_DATA)
-        with open(args.json_file, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=2)
+        with open(args.json_file, "w", encoding=enc) as f:
+            json.dump(data, f, ensure_ascii=(enc.lower() == "ascii"), indent=2)
 
     if args.cmd == "add":
         cmd_add(data, args)
