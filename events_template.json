@@ -1,0 +1,26 @@
+{
+  "timezone": "Asia/Shanghai",
+  "events": [
+    {
+      "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "name": "event_name_1",
+      "from": "2025-01-01 00:00:00",
+      "to": "2025-01-31 23:59:59",
+      "desc": "Description of the first event."
+    },
+    {
+      "uuid": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+      "name": "event_name_2",
+      "from": "2025-02-26 00:00:00",
+      "to": "2025-02-28 23:59:59",
+      "desc": "Description of the second event."
+    },
+    {
+      "uuid": "2854ce8d-7911-45f9-8c74-db99345f6d99",
+      "name": "新活动",
+      "from": "2025-03-01",
+      "to": "2025-03-15",
+      "desc": ""
+    }
+  ]
+}

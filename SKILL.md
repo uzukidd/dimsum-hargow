@@ -1,0 +1,31 @@
+---
+name: events-json
+description: Manage events in the project's JSON store (query, add, remove, filter by time range). Use when editing events, adding/removing events, querying events by date, or when the user refers to events_template.json or parse_events.py.
+---
+
+# Events JSON
+
+## Schema
+
+- Root: `timezone` (string, e.g. `Asia/Shanghai`), `events` (array).
+- Each event: `uuid`, `name`, `from`, `to`, `desc`. Datetime as `YYYY-MM-DD` or `YYYY-MM-DD HH:MM:SS`. UUID is auto-generated on add if omitted.
+
+## CLI: parse_events.py
+
+Use `--file` / `-f` to set JSON path (default: `events.json`).
+
+| Command | Usage |
+|--------|--------|
+| **query** (default) | `python parse_events.py` or `python parse_events.py query`. Optional `--from` and `--to` to filter by time range (events overlapping the range are included). |
+| **add** | `python parse_events.py add --name "..." --from "..." --to "..."` with optional `--desc`, `--uuid`. |
+| **remove** | `python parse_events.py remove --uuid "..."` |
+
+## Time range filter
+
+Query only events that overlap `[--from, --to]`: keep event when `event.from <= query_to` and `event.to >= query_from`.
+
+## When modifying JSON by hand
+
+- Preserve `timezone` and `events` structure.
+- Each event must have `uuid`, `name`, `from`, `to`, `desc`.
+- Use consistent datetime format so the script’s `parse_dt()` (supports date or datetime) works.
