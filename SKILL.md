@@ -21,6 +21,19 @@ description: Manage events in the project's JSON store (query, add, remove, filt
 | **add** | `python parse_events.py add --name "..." --from "..." --to "..."` with optional `--desc`, `--uuid`. |
 | **remove** | `python parse_events.py remove --uuid "..."` |
 
+## Batch / shell scripts (scripts/)
+
+Run from project root.
+
+| Script | Windows (.bat) | Linux/macOS (.sh) |
+|--------|----------------|-------------------|
+| **query today** | `scripts\query_today.bat` | `./scripts/query_today.sh` |
+| **query range** | `scripts\query.bat "FROM" "TO"` | `./scripts/query.sh "FROM" "TO"` |
+| **add** | `scripts\add.bat "NAME" "FROM" "TO" ["DESC"]` | `./scripts/add.sh "NAME" "FROM" "TO" ["DESC"]` |
+| **remove** | `scripts\remove.bat "UUID"` | `./scripts/remove.sh "UUID"` |
+
+(.sh may need `chmod +x scripts/*.sh` once.)
+
 ## Time range filter
 
 Query only events that overlap `[--from, --to]`: keep event when `event.from <= query_to` and `event.to >= query_from`.
